@@ -72,6 +72,13 @@ test.describe('LeadBanner — captura de leads en /carta', () => {
       await expect(page.getByRole('link', { name: /política de privacidad/i })).toHaveAttribute('href', '/privacidad');
     });
 
+    test('no acepta una fecha de nacimiento futura, ni en el calendario ni escrita', async ({ page }) => {
+      await expect(page.locator('input[type="date"]')).toHaveAttribute('max', /^\d{4}-\d{2}-\d{2}$/);
+      await page.getByPlaceholder('DD/MM/AAAA').fill(`0101${new Date().getFullYear() + 1}`);
+      await page.getByRole('button', { name: /guardar mis datos/i }).click();
+      await expect(page.getByText(/fecha inválida/i)).toBeVisible();
+    });
+
     test('happy path: envío exitoso oculta el banner y no vuelve a aparecer', async ({ page }) => {
       await page.getByPlaceholder('Tu nombre').fill('Juan Pérez');
       await page.getByPlaceholder('DD/MM/AAAA').fill('01011990');
