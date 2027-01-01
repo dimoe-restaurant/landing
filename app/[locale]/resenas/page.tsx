@@ -48,7 +48,7 @@ async function fetchAllReviews(): Promise<{ reviews: GoogleReview[] | null; plac
     url.searchParams.set('reviews_sort', 'newest');
     url.searchParams.set('key', apiKey);
 
-    const res = await fetch(url.toString(), { next: { revalidate: 600 } });
+    const res = await fetch(url.toString(), { next: { revalidate: 86400 } });
     if (!res.ok) return { reviews: null, placeRating: null, totalRatings: null };
 
     const data = await res.json() as LegacyResponse & { result?: { user_ratings_total?: number } };
