@@ -1,74 +1,15 @@
 ---
 type: rule
 name: typescript
-description: Convenciones TypeScript/React/Next.js de este repo — renombrado de la plantilla code-style.md al lenguaje real usado acá
+description: Convenciones TypeScript y Next.js de este repo
 tags: [code-style, typescript]
 ---
 
-# TypeScript Rules
+# TypeScript / Next.js
 
-## Stack
-
-- TypeScript 5 strict mode
-- Next.js (App Router) o framework equivalente
-- React con hooks
-- TanStack Query para data fetching
-- Zustand para estado global
-- react-hook-form para formularios
-
-## Lenguaje
-
-- **Nunca `any`.** Usar `unknown` y narrowing con type guards.
-- `type` para uniones/mapped; `interface` para shapes de objetos que se extienden.
-- Export types junto a las funciones que los usan.
-- Return types explícitos en funciones exportadas.
-- `const` sobre `let`. Nunca `var`.
-- Optional chaining `?.` y nullish coalescing `??` sobre checks manuales.
-
-## Imports
-
-- ES modules siempre.
-- Destructurar: `import { foo } from 'bar'`, no `import * as x`.
-- Orden: externos → internos por alias → relativos.
-
-## Naming
-
-- `camelCase`: variables, funciones, hooks.
-- `PascalCase`: componentes React, tipos, clases.
-- `kebab-case`: archivos de hooks helper.
-- Components en `PascalCase.tsx`.
-
-## Patrón de módulos
-
-```
-modules/<domain>/
-├── lib/
-│   ├── types/<domain>-api.ts
-│   ├── services/<domain>.service.ts
-│   └── hooks/use<Domain>.ts
-└── ui/
-    ├── <Domain>Table.tsx
-    └── <Domain>DetailModal.tsx
-```
-
-## React
-
-- Server components por default; `'use client'` solo cuando hace falta.
-- Incluir identificador del tenant/org en query keys para evitar leaks cross-tenant.
-- No usar `useEffect` para derivar estado — usar `useMemo`.
-
-## Error handling
-
-- Errores de red se tipan con una interfaz `ApiError` con `.displayMessage`.
-- Componentes muestran errores localmente, no toast global en mutations.
-
-## Prohibidos
-
-- NO usar enums de TypeScript — usar `as const` objects o union types.
-- NO hacer `as any` para silenciar errores del compilador.
-
-## Antes de dar por terminada una tarea
-
-- Correr el linter/type-checker del proyecto (`pnpm build`, que incluye type-check de Next.js).
-- Correr el gate de tests definido en `tests.md`.
-- Verificar que no quedaron `console.log`/`print` de debug.
+- Estricto, sin `any` (usar `unknown` y narrowing). Sin enums.
+- Server components por defecto; `'use client'` solo con interactividad.
+- Validar toda entrada en los route handlers de `app/api/`.
+- Texto visible en `messages/es.json` y `messages/en.json`, las dos.
+- La solución más simple; sin abstracciones para casos hipotéticos.
+- Comentarios solo para el porqué no obvio. Sin `console.log` de debug.
