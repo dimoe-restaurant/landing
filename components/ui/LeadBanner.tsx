@@ -53,6 +53,9 @@ export default function LeadBanner() {
     }
   }
 
+  // Hoy en hora local, AAAA-MM-DD: nadie nace en el futuro.
+  const today = new Date().toLocaleDateString('en-CA');
+
   function syncFromNative(e: React.ChangeEvent<HTMLInputElement>) {
     const [y, m, d] = e.target.value.split('-');
     if (y && m && d && dobRef.current) dobRef.current.value = `${d}/${m}/${y}`;
@@ -68,7 +71,8 @@ export default function LeadBanner() {
     if (!phone) errs.telefono = t('err_phone_req');
     else if (!/^\+?[\d\s\-()]{7,15}$/.test(phone)) errs.telefono = t('err_phone_inv');
     const fecha = String(data.get('fechaNacimiento')).trim();
-    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(fecha)) errs.fechaNacimiento = t('err_dob');
+    const [d, m, y] = fecha.split('/');
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(fecha) || `${y}-${m}-${d}` > today) errs.fechaNacimiento = t('err_dob');
     return errs;
   }
 
@@ -174,7 +178,7 @@ export default function LeadBanner() {
                       <rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" />
                     </svg>
                   </button>
-                  <input ref={dobNativeRef} type="date" tabIndex={-1} aria-hidden="true" onChange={syncFromNative}
+                  <input ref={dobNativeRef} type="date" max={today} tabIndex={-1} aria-hidden="true" onChange={syncFromNative}
                     style={{ position: 'absolute', opacity: 0, pointerEvents: 'none', width: '1px', height: '1px', left: 0, bottom: 0 }} />
                 </div>
                 {errors.fechaNacimiento && <p style={{ fontSize: '11px', color: '#E85D5D', margin: '4px 0 0' }}>{errors.fechaNacimiento}</p>}
