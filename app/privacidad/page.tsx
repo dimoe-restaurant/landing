@@ -3,11 +3,11 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidad — DiMOE',
-  description: 'Política de privacidad de DiMOE Pizzería y Restobar conforme a la Ley 21.719 de Chile.',
+  description: 'Política de privacidad de DiMOE Pizzería y Restobar qué datos pedimos, para qué los usamos y cómo darte de baja.',
   robots: { index: false, follow: false },
 };
 
-const LAST_UPDATED = '1 de junio de 2025';
+const LAST_UPDATED = '2 de enero de 2027';
 
 export default function PrivacidadPage() {
   const section = (title: string, content: React.ReactNode) => (
@@ -50,7 +50,9 @@ export default function PrivacidadPage() {
         {section('2. Datos que recopilamos', <>
           {p('Podemos recopilar los siguientes datos personales:')}
           <ul style={{ paddingLeft: '20px', margin: '0 0 12px' }}>
-            {li('Datos de contacto: nombre y correo electrónico, cuando envías un mensaje a través de nuestro formulario de contacto.')}
+            {li('Formulario de contacto: nombre, correo electrónico, teléfono (opcional), tu mensaje y si autorizas recibir comunicaciones.')}
+            {li('Formulario «¿Primera vez en DiMOE?» de la carta: nombre, correo electrónico, teléfono y fecha de nacimiento.')}
+            {li('Al enviar un formulario registramos además la dirección IP, el tipo de dispositivo y la fecha.')}
             {li('Datos de navegación: dirección IP, tipo de navegador, páginas visitadas y tiempo de sesión, recopilados a través de herramientas de analítica web (Google Analytics 4) cuando aceptas las cookies analíticas.')}
             {li('Datos de interacción: clics en botones de WhatsApp e Instagram, con fines estadísticos internos.')}
           </ul>
@@ -61,6 +63,8 @@ export default function PrivacidadPage() {
           {p('Los datos recopilados se utilizan para:')}
           <ul style={{ paddingLeft: '20px', margin: '0 0 12px' }}>
             {li('Responder consultas, reservas y solicitudes enviadas a través del formulario de contacto.')}
+            {li('Enviarte por correo electrónico promociones, novedades y saludos con beneficios (por ejemplo, de cumpleaños), si envías el formulario de la carta o marcas la casilla del formulario de contacto.')}
+            {li('Proteger los formularios contra el abuso.')}
             {li('Mejorar el funcionamiento y contenido del sitio web mediante análisis estadístico anónimo.')}
             {li('Gestionar campañas publicitarias en redes sociales (Meta Pixel) cuando el usuario otorga su consentimiento.')}
           </ul>
@@ -69,13 +73,15 @@ export default function PrivacidadPage() {
         {section('4. Base legal del tratamiento', <>
           {p('El tratamiento de tus datos se basa en:')}
           <ul style={{ paddingLeft: '20px', margin: '0 0 12px' }}>
-            {li('Tu consentimiento explícito, para cookies analíticas y publicitarias.')}
+            {li('Tu consentimiento, para cookies analíticas y publicitarias.')}
+            {li('Tu consentimiento, para enviarte promociones por correo: lo das al enviar el formulario de la carta o al marcar la casilla del formulario de contacto. Puedes retirarlo cuando quieras.')}
             {li('El interés legítimo del responsable, para responder mensajes de contacto y mejorar el servicio.')}
           </ul>
         </>)}
 
         {section('5. Conservación de datos', <>
-          {p('Los datos de formularios de contacto se conservan por un máximo de 12 meses desde la última comunicación. Los datos analíticos son gestionados por Google según sus propias políticas de retención.')}
+          {p('Los mensajes de consulta se conservan por un máximo de 12 meses desde la última comunicación. Si aceptaste recibir promociones, conservamos tus datos de contacto y tu fecha de nacimiento hasta que pidas la baja o su eliminación. Los datos analíticos son gestionados por Google según sus propias políticas de retención.')}
+          {p(<>Para dejar de recibir promociones, usa el enlace de baja que trae cada correo o escríbenos a <a href="mailto:contacto@dimoe.cl" style={{ color: '#C17A3B' }}>contacto@dimoe.cl</a>.</>)}
         </>)}
 
         {section('6. Cookies', <>
@@ -85,7 +91,7 @@ export default function PrivacidadPage() {
         </>)}
 
         {section('7. Tus derechos', <>
-          {p('Conforme a la Ley N° 19.628 y Ley N° 21.719 de Chile, tienes derecho a:')}
+          {p('Conforme a la Ley N° 19.628 de Chile, y a la Ley N° 21.719 cuando entre en vigencia, tienes derecho a:')}
           <ul style={{ paddingLeft: '20px', margin: '0 0 12px' }}>
             {li('Acceder a los datos que tenemos sobre ti.')}
             {li('Rectificar datos inexactos o incompletos.')}
@@ -96,8 +102,8 @@ export default function PrivacidadPage() {
           {p(<>Para ejercer estos derechos, escríbenos a <a href="mailto:contacto@dimoe.cl" style={{ color: '#C17A3B' }}>contacto@dimoe.cl</a>.</>)}
         </>)}
 
-        {section('8. Transferencia internacional de datos', <>
-          {p('Al utilizar Google Analytics y Meta Pixel, datos anónimos o pseudonimizados pueden ser procesados en servidores ubicados en Estados Unidos, sujetos a las garantías de adecuación establecidas por la normativa aplicable.')}
+        {section('8. Proveedores y transferencia internacional', <>
+          {p('No vendemos tus datos. Para funcionar usamos proveedores que los procesan por encargo nuestro: alojamiento del sitio, registro y gestión de clientes, envío de correos y protección contra abusos. También usamos Google Analytics y Meta Pixel cuando aceptas sus cookies. Algunos de estos proveedores procesan datos en servidores fuera de Chile, como en Estados Unidos.')}
         </>)}
 
         {section('9. Cambios en esta política', <>
